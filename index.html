@@ -1,0 +1,109 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie & Game Drive</title>
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:20px;}
+h1{text-align:center;}
+.folder{background:#0ea5e9;color:white;padding:8px;margin:6px 0;border-radius:6px;cursor:pointer;}
+.subfolder{display:none;margin-left:20px;}
+.link{display:none;margin:6px 0;}
+.payment-box{background:#fef3c7;padding:15px;border-radius:10px;text-align:center;margin-bottom:20px;}
+form{text-align:center;margin-top:10px;}
+input{padding:8px;width:200px;margin-right:5px;}
+button{padding:8px 14px;border:none;border-radius:6px;background:#22c55e;color:white;cursor:pointer;}
+.show-pass-btn{padding:8px;margin-left:5px;cursor:pointer;border-radius:6px;border:none;background:#3b82f6;color:white;}
+a{text-decoration:none;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<h1>📂 Movie & Game Drive</h1>
+
+<div class="payment-box" id="paymentBox">
+<h2>🔐 সাবস্ক্রিপশন</h2>
+📱 bKash: 01XXXXXXXXX <br>
+📱 Nagad: 01XXXXXXXXX <br>
+💰 Amount: 199 টাকা (Monthly) <br><br>
+Payment screenshot পাঠান: <br>
+📩 WhatsApp: 01XXXXXXXXX <br><br>
+
+<!-- Netlify Email Form -->
+<form name="passwordRequest" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thank-you.html">
+  <input type="hidden" name="form-name" value="passwordRequest">
+  <input type="email" name="email" placeholder="আপনার ইমেইল দিন" required>
+  <button type="submit">Request Password</button>
+</form>
+
+<br><br>
+<!-- Password Input -->
+<input type="password" id="passInput" placeholder="পাসওয়ার্ড দিন">
+<button class="show-pass-btn" onclick="togglePassword()">👁️ দেখুন</button>
+<br><br>
+<button onclick="unlockAll()">🔓 Access Links</button>
+</div>
+
+<!-- Movies -->
+<div class="folder" onclick="toggle('movies')">📁 মুভি</div>
+<div class="subfolder" id="movies">
+  <div class="folder" onclick="toggle('m1')">🎬 মুভি এক</div>
+  <div class="subfolder" id="m1">
+    <div class="link unlock">
+      🔗 <a href="https://drive.google.com/file/d/VIEW_ID_1/view" target="_blank">▶ ভিডিও দেখো</a> |
+      <a href="https://drive.google.com/uc?id=DOWNLOAD_ID_1&export=download" target="_blank">⬇ ডাউনলোড</a>
+    </div>
+  </div>
+</div>
+
+<!-- Games -->
+<div class="folder" onclick="toggle('games')">🎮 গেম</div>
+<div class="subfolder" id="games">
+  <div class="folder" onclick="toggle('g1')">🕹️ গেম এক</div>
+  <div class="subfolder" id="g1">
+    <div class="link unlock">
+      🔗 <a href="GAME_VIEW_LINK_1" target="_blank">▶ ভিডিও দেখো</a> |
+      <a href="GAME_DOWNLOAD_LINK_1" target="_blank">⬇ ডাউনলোড</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// Folder toggle
+function toggle(id){
+  let el=document.getElementById(id);
+  el.style.display=(el.style.display==="block")?"none":"block";
+}
+
+// Password unlock
+const PASSWORD = "SIAM2025";
+function unlockAll(){
+  let key=document.getElementById("passInput").value;
+  if(key===PASSWORD){
+    localStorage.setItem("accessGranted", PASSWORD);
+    showUnlocked();
+    alert("✅ Access Granted");
+  } else { alert("❌ ভুল পাসওয়ার্ড"); }
+}
+
+function showUnlocked(){
+  let links=document.getElementsByClassName("unlock");
+  for(let i=0;i<links.length;i++){ links[i].style.display="block"; }
+  document.getElementById("paymentBox").style.display="none";
+}
+
+// Remember password
+window.onload=function(){
+  if(localStorage.getItem("accessGranted")===PASSWORD){ showUnlocked(); }
+}
+
+// Show/hide password
+function togglePassword(){
+  let input=document.getElementById("passInput");
+  input.type=(input.type==="password")?"text":"password";
+}
+</script>
+
+</body>
+</html>
